@@ -2,7 +2,7 @@
 -- Cria a tabela dos itens, o bucket de arquivos e as regras de acesso:
 --   * qualquer um (site, launcher e jogo) lê e baixa;
 --   * publicar exige login (Google) e cada um só apaga o que publicou;
---   * até 20 publicações por hora por conta; arquivos até 20 MB.
+--   * até 20 publicações por hora por conta; arquivos até 39 MB.
 
 create table if not exists public.items (
   id          uuid primary key default gen_random_uuid(),
@@ -13,7 +13,7 @@ create table if not exists public.items (
   user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
   file_path   text not null,
   icon_path   text,
-  size        integer not null default 0 check (size between 0 and 20971520),
+  size        integer not null default 0 check (size between 0 and 40894464),
   downloads   integer not null default 0,
   created_at  timestamptz not null default now()
 );
@@ -61,9 +61,9 @@ $$;
 revoke all on function public.count_download(uuid) from public;
 grant execute on function public.count_download(uuid) to anon, authenticated;
 
--- bucket público de arquivos (zip, json e ícone png), até 20 MB
+-- bucket público de arquivos (zip, json e ícone png), até 39 MB
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('community', 'community', true, 20971520, array['application/zip', 'application/x-zip-compressed', 'application/json', 'image/png'])
+values ('community', 'community', true, 40894464, array['application/zip', 'application/x-zip-compressed', 'application/json', 'image/png'])
 on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "community: logado envia na sua pasta" on storage.objects;

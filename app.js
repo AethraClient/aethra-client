@@ -4,7 +4,7 @@ const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
-const PAGE = 30, MAX = 20 * 1024 * 1024;
+const PAGE = 30, MAX = 39 * 1024 * 1024;
 const PACK_EXT = /\.(png|mcmeta|json|ogg|txt|lang|properties|fsh|vsh|jem|jpm|cfg|ini|md)$/i;
 const SKIP_MC = new Set(['lastServer', 'resourcePacks', 'incompatibleResourcePacks']);
 const pub = p => sb.storage.from('community').getPublicUrl(p).data.publicUrl;
@@ -12,13 +12,31 @@ const pub = p => sb.storage.from('community').getPublicUrl(p).data.publicUrl;
 function toast(msg, ms = 3200) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); }
 
 // ---------- download do client ----------
-const dlUrl = `https://github.com/${C.repo}/releases/latest/download/AethraClientSetup.exe`;
-$('#dl').href = dlUrl;
-$('#repoLink').href = `https://github.com/${C.repo}/releases`;
+const REL = `https://github.com/${C.repo}/releases`;
+$('#dl').href = REL + '/latest/download/AethraClientSetup.exe';
+$('#dlLinux').href = REL + '/latest/download/AethraClient-linux-x64.tar.gz';
+$('#repoLink').href = REL;
+const isLinux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+if (isLinux) { $('#dl').classList.replace('primary', 'ghost'); $('#dlLinux').classList.replace('ghost', 'primary'); $('#dl').parentNode.prepend($('#dlLinux'));
+  $('#dlInfo').innerHTML = 'Linux x64 · extraia e rode <code>./AethraClient/instalar.sh</code> · Java 8 incluso'; }
 fetch(`https://api.github.com/repos/${C.repo}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => {
-  const a = j && (j.assets || []).find(a => a.name === 'AethraClientSetup.exe');
-  if (a) $('#dlInfo').textContent = `${j.tag_name} · ${fmtSize(a.size)} · ${a.download_count} downloads · não precisa de administrador`;
+  if (!j) { // ainda sem versão publicada: aponta para a página de versões em vez de dar 404
+    $('#dl').href = $('#dlLinux').href = REL; return; }
+  $('#ver').textContent = String(j.tag_name || '').replace(/^v/, '') || '1.0.0';
+  const as = j.assets || [], w = as.find(a => a.name === 'AethraClientSetup.exe'), l = as.find(a => a.name === 'AethraClient-linux-x64.tar.gz');
+  if (!w) $('#dl').href = REL; if (!l) $('#dlLinux').href = REL;
+  const total = as.reduce((n, a) => n + (a.download_count || 0), 0);
+  const cur = isLinux ? l : w;
+  if (cur) $('#dlInfo').innerHTML = (isLinux ? 'Linux x64 · ' : 'Windows 10/11 · ') + fmtSize(cur.size) + ' · ' + total.toLocaleString('pt-BR') + ' downloads · Java 8 incluso' + (isLinux ? ' · <code>./AethraClient/instalar.sh</code>' : ' · sem administrador');
 }).catch(() => {});
+
+// ---------- números da comunidade ----------
+const nf = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : String(n);
+sb.from('items').select('downloads').limit(1000).then(({ data }) => {
+  if (!data) return;
+  $('#statItems').textContent = nf(data.length);
+  $('#statDl').textContent = nf(data.reduce((n, r) => n + (r.downloads || 0), 0));
+}, () => {});
 
 // ---------- login (Google) ----------
 let user = null;
@@ -69,16 +87,22 @@ async function load(reset) {
   } finally { loading = false; }
 }
 
+const GEAR = '<svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+const GRID = '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>';
+const DL = '<svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>';
 function card(it) {
   const el = document.createElement('div');
   el.className = 'card';
   const mine = user && it.user_id === user.id;
-  const icon = it.icon_path ? `<img class="ic" src="${esc(pub(it.icon_path))}" alt="" loading="lazy">` : `<div class="ic">${it.type === 'config' ? '⚙' : '▦'}</div>`;
-  el.innerHTML = `${icon}<div class="inf"><b title="${esc(it.name)}">${esc(it.name)}</b>
-    <div class="by">${it.type === 'config' ? 'Config' : 'Textura'} · por ${esc(it.author)}</div>
-    <div class="meta">${it.downloads} downloads · ${fmtSize(it.size)} · ${new Date(it.created_at).toLocaleDateString('pt-BR')}</div>
-    ${it.description ? `<div class="desc">${esc(it.description)}</div>` : ''}</div>
-    <div class="act"><button class="btn primary dl">Baixar</button>${mine ? '<button class="btn del">Apagar</button>' : ''}</div>`;
+  const ic = it.icon_path ? esc(pub(it.icon_path)) : null;
+  const cover = ic ? `<div class="bg" style="background-image:url('${ic}')"></div><img class="ph" src="${ic}" alt="" loading="lazy">`
+    : `<div class="glyph">${it.type === 'config' ? GEAR : GRID}</div>`;
+  el.innerHTML = `<div class="cover">${cover}<span class="tag">${it.type === 'config' ? 'Config' : 'Textura'}</span></div>
+    <div class="body"><b title="${esc(it.name)}">${esc(it.name)}</b>
+    <div class="by">por ${esc(it.author)}</div>
+    <div class="meta"><span>${DL}${it.downloads}</span><span>${fmtSize(it.size)}</span><span>${new Date(it.created_at).toLocaleDateString('pt-BR')}</span></div>
+    ${it.description ? `<div class="desc">${esc(it.description)}</div>` : ''}
+    <div class="act"><button class="btn primary dl">${DL}Baixar</button>${mine ? '<button class="btn danger del">Apagar</button>' : ''}</div></div>`;
   el.querySelector('.dl').onclick = () => download(it);
   const del = el.querySelector('.del');
   if (del) del.onclick = () => remove(it, el);
@@ -109,8 +133,8 @@ function setPubType(t) {
   document.querySelectorAll('#pubType button').forEach(b => b.classList.toggle('on', b.dataset.type === t));
   $('#pubFile').value = ''; $('#pubFile').accept = t === 'config' ? '.json' : '.zip';
   $('#pubHint').innerHTML = t === 'config'
-    ? 'A config é o .json salvo no jogo (Configs → Minhas → Salvar atual), em <code>.minecraft\\aethraclient\\config\\perfis</code>.'
-    : 'Resource pack .zip de até 20 MB, com <code>pack.mcmeta</code> na raiz.';
+    ? 'Exporte o .json no jogo (Configs → Minhas → botão de documento) ou no launcher (Comunidade → Publicar). Ele vai para a pasta Downloads.'
+    : 'Resource pack .zip de até 39 MB, com <code>pack.mcmeta</code> na raiz. O <code>pack.png</code> vira a capa.';
 }
 document.querySelectorAll('#pubType button').forEach(b => b.onclick = () => setPubType(b.dataset.type));
 $('#pubBtn').onclick = () => {
@@ -130,7 +154,7 @@ $('#pubForm').onsubmit = async ev => {
     if (!f) throw new Error('Escolha o arquivo.');
     if (!name) throw new Error('Dê um nome.');
     if (!/^[A-Za-z0-9_]{1,16}$/.test(author)) throw new Error('Nick inválido (letras, números e _, até 16).');
-    if (f.size > MAX) throw new Error('O arquivo passa de 20 MB.');
+    if (f.size > MAX) throw new Error('O arquivo passa de 39 MB.');
     const id = crypto.randomUUID(), dir = user.id + '/';
     let blob, size, icon = null, file_path, icon_path = null;
     if (pubType === 'config') {
@@ -211,5 +235,6 @@ async function read(b, v, e) {
   return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
 }
 
+setPubType('config');
 renderAuth();
 sb.auth.getSession().then(({ data }) => { user = data.session ? data.session.user : null; renderAuth(); reload(); });
