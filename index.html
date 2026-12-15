@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aethra Client — Minecraft 1.8.9</title>
+<meta name="description" content="Aethra Client: client de Minecraft 1.8.9 com 57 mods, cosméticos e comunidade de configs e texturas.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="logo.png" alt=""><span>Aethra <b>Client</b></span></a>
+  <nav>
+    <a href="#baixar">Baixar</a>
+    <a href="#comunidade">Comunidade</a>
+  </nav>
+  <div class="auth" id="auth"></div>
+</header>
+
+<section class="hero" id="baixar">
+  <div class="hero-txt">
+    <p class="kicker">AETHRA CLIENT · MINECRAFT 1.8.9</p>
+    <h1>Seu jeito de jogar<span>.</span></h1>
+    <p class="lead">57 mods embutidos, OptiFine, cosméticos com capas animadas, efeitos de kill e de quebra de cama,
+      e uma comunidade de configs e texturas que sincroniza direto com o launcher.</p>
+    <div class="cta">
+      <a class="btn primary big" id="dl" href="#">Baixar para Windows</a>
+      <span class="muted" id="dlInfo">Instalador · não precisa de administrador</span>
+    </div>
+    <ul class="feats">
+      <li><b>No Hit Delay</b> e Smart Drag</li>
+      <li><b>Contas</b> Microsoft ou offline</li>
+      <li><b>HUD</b> editável com prévia</li>
+      <li><b>Comunidade</b> no launcher e no jogo</li>
+    </ul>
+    <p class="req muted">Requer Windows 10/11 e Java 8 (o launcher procura sozinho).</p>
+  </div>
+  <img class="hero-img" src="banner.png" alt="Mods do Aethra Client">
+</section>
+
+<section class="community" id="comunidade">
+  <div class="sec-head">
+    <div>
+      <h2>Comunidade</h2>
+      <p class="muted">Tudo que é publicado aqui aparece no launcher (aba Comunidade) e no jogo (Configs → Online e Texturas).</p>
+    </div>
+    <button class="btn primary" id="pubBtn">Publicar</button>
+  </div>
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button data-type="config" class="on">Configs</button>
+      <button data-type="texture">Texturas</button>
+      <button data-type="mine" id="mineTab" hidden>Minhas publicações</button>
+    </div>
+    <input id="q" type="search" placeholder="Buscar..." autocomplete="off">
+    <select id="sort"><option value="new">Mais novos</option><option value="top">Mais baixados</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty muted" id="empty" hidden>Nada por aqui ainda.</p>
+  <div class="more"><button class="btn" id="more" hidden>Carregar mais</button></div>
+</section>
+
+<footer class="foot muted">
+  Aethra Client não é afiliado à Mojang ou Microsoft. Minecraft é marca da Mojang Studios.
+  · <a href="#" id="repoLink">Código e versões</a>
+</footer>
+
+<dialog id="pub">
+  <form method="dialog" id="pubForm">
+    <h3>Publicar na comunidade</h3>
+    <div class="seg" id="pubType">
+      <button type="button" data-type="config" class="on">Config</button>
+      <button type="button" data-type="texture">Textura</button>
+    </div>
+    <label>Arquivo
+      <input type="file" id="pubFile" accept=".json" required>
+      <small class="muted" id="pubHint">A config é o .json salvo no jogo em <code>.minecraft\aethraclient\config\perfis</code>.</small>
+    </label>
+    <label>Nome <input id="pubName" maxlength="40" required></label>
+    <label>Descrição <textarea id="pubDesc" maxlength="300" rows="3"></textarea></label>
+    <label>Seu nick no Minecraft <input id="pubAuthor" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" required></label>
+    <p class="err" id="pubErr"></p>
+    <div class="row">
+      <button type="button" class="btn" id="pubCancel">Cancelar</button>
+      <button type="submit" class="btn primary" id="pubSend">Publicar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
