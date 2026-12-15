@@ -1,138 +1,243 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aethra Client — Minecraft 1.8.9</title>
-<meta name="description" content="Aethra Client: client de Minecraft 1.8.9 com 57 mods, OptiFine, cosméticos e uma comunidade de configs e texturas. Para Windows e Linux, com Java 8 incluso.">
-<meta property="og:title" content="Aethra Client — Minecraft 1.8.9">
-<meta property="og:description" content="57 mods, OptiFine, cosméticos e comunidade de configs e texturas. Windows e Linux, Java 8 incluso.">
-<meta property="og:image" content="banner.png">
-<meta name="theme-color" content="#0b0912">
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aethra Client — Desempenho e PvP para Minecraft 1.8.9</title>
+  <meta name="description" content="Client otimizado para Minecraft 1.8.9 com 57 mods integrados, OptiFine, cosméticos e sincronização de configs e texturas. Disponível para Windows e Linux com Java 8 incluso.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aethra Client — Minecraft 1.8.9">
+  <meta property="og:description" content="57 mods integrados, OptiFine, cosméticos e comunidade de configs e texturas. Windows e Linux com Eclipse Temurin Java 8 incluso.">
+  <meta property="og:image" content="banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0912">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="aura" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="#"><img src="logo.png" alt=""><span>Aethra <b>Client</b></span></a>
-  <nav>
+  <a class="brand" href="#" aria-label="Aethra Client — Início">
+    <img src="logo.png" alt="" width="28" height="28">
+    <span>Aethra <b>Client</b></span>
+  </a>
+  <nav aria-label="Navegação principal">
     <a href="#recursos">Recursos</a>
     <a href="#comunidade">Comunidade</a>
     <a href="#faq">Dúvidas</a>
   </nav>
-  <a class="btn ghost sm hide-m" href="#baixar">Baixar</a>
+  <a class="btn ghost sm hide-m" href="#baixar">Download</a>
   <div class="auth" id="auth"></div>
 </header>
 
 <main>
-<section class="hero" id="baixar">
-  <div class="hero-txt">
-    <span class="pill"><i class="dot"></i>Versão <b id="ver">1.0.0</b> · Minecraft 1.8.9</span>
-    <h1>O client feito para <span class="grad">PvP de verdade</span>.</h1>
-    <p class="lead">57 mods embutidos, OptiFine, cosméticos com capas animadas e uma comunidade de configs e texturas que
-      sincroniza direto com o launcher e com o jogo. Instale e jogue: o Java 8 já vem junto.</p>
-    <div class="cta">
-      <a class="btn primary big" id="dl" href="#"><svg viewBox="0 0 24 24" class="fill"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg>Baixar para Windows</a>
-      <a class="btn ghost big" id="dlLinux" href="#"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg>Linux (.tar.gz)</a>
+  <section class="hero" id="baixar">
+    <div class="hero-txt">
+      <span class="pill"><i class="dot" aria-hidden="true"></i>Versão <b id="ver">1.0.0</b> · Minecraft 1.8.9</span>
+      <h1>O client de PvP projetado para <span class="grad">máxima estabilidade</span>.</h1>
+      <p class="lead">
+        57 mods integrados, OptiFine pré-ajustado, cosméticos com capas animadas e uma biblioteca da comunidade sincronizada direto no launcher e no jogo. Instalação isolada com runtime Java 8 incluso.
+      </p>
+      <div class="cta">
+        <a class="btn primary big" id="dl" href="#">
+          <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg>
+          Baixar para Windows
+        </a>
+        <a class="btn ghost big" id="dlLinux" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+          Linux (.tar.gz)
+        </a>
+      </div>
+      <p class="meta-line" id="dlInfo">Windows 10/11 (64-bit) · Instalação em nível de usuário · Eclipse Temurin Java 8 incluso</p>
+      <ul class="trust">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>
+          Autenticação oficial Microsoft (OAuth2)
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>
+          Java 8 (OpenJDK) integrado
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          Desinstalador nativo completo
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2"/></svg>
+          Diretório isolado (não altera seu .minecraft)
+        </li>
+      </ul>
     </div>
-    <p class="meta-line" id="dlInfo">Windows 10/11 · não precisa de administrador · Java 8 incluso</p>
-    <ul class="trust">
-      <li><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>Login Microsoft oficial</li>
-      <li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>Java 8 incluso</li>
-      <li><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Desinstalador completo</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2"/></svg>Não mexe no seu .minecraft</li>
-    </ul>
-  </div>
-  <div class="hero-art">
-    <div class="frame"><img src="banner.png" alt="Aethra Client"></div>
-    <div class="chip c1"><b>57</b><span>mods embutidos</span></div>
-    <div class="chip c2"><b id="statItems">—</b><span>na comunidade</span></div>
-    <div class="chip c3"><b id="statDl">—</b><span>downloads</span></div>
-  </div>
-</section>
 
-<section class="feats" id="recursos">
-  <div class="sec-title">
-    <span class="kicker">Recursos</span>
-    <h2>Tudo o que você usa, num lugar só.</h2>
-    <p class="muted">Sem caçar mods, sem configurar Fabric, sem baixar Java. Abre o launcher e joga.</p>
-  </div>
-  <div class="feat-grid">
-    <article><div class="fi"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Desempenho</h3><p>OptiFine, presets de FPS e flags de JVM otimizadas. Roda liso até em PC fraco.</p></article>
-    <article><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H4zM8 19h8M12 15v4"/></svg></div><h3>HUD editável</h3><p>Arraste, redimensione e veja a prévia: CPS, keystrokes, armadura, poções e mais.</p></article>
-    <article><div class="fi"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1.5 6L17 21H7l1.5-12z"/></svg></div><h3>Cosméticos</h3><p>Capas animadas, asas, bandanas, efeitos de kill e de quebra de cama.</p></article>
-    <article><div class="fi"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg></div><h3>Comunidade</h3><p>Configs e texturas dos jogadores, com um clique no launcher ou dentro do jogo.</p></article>
-    <article><div class="fi"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></div><h3>No Hit Delay</h3><p>Smart Drag, toggle sprint, zoom, freelook e dezenas de mods de qualidade de vida.</p></article>
-    <article><div class="fi"><svg viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"/></svg></div><h3>Contas</h3><p>Microsoft (login oficial) ou offline. Troque de conta sem sair do launcher.</p></article>
-  </div>
-</section>
-
-<section class="community" id="comunidade">
-  <div class="sec-head">
-    <div class="sec-title left">
-      <span class="kicker">Comunidade</span>
-      <h2>Configs e texturas dos jogadores</h2>
-      <p class="muted">Tudo daqui aparece no launcher (aba Comunidade) e no jogo (Configs → Online e Texturas).</p>
+    <div class="hero-art">
+      <div class="frame">
+        <img src="banner.png" alt="Interface do Aethra Client rodando Minecraft 1.8.9">
+      </div>
+      <div class="chip c1"><b>57</b><span>mods integrados</span></div>
+      <div class="chip c2"><b id="statItems">—</b><span>itens na comunidade</span></div>
+      <div class="chip c3"><b id="statDl">—</b><span>downloads</span></div>
     </div>
-    <button class="btn primary" id="pubBtn"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Publicar</button>
-  </div>
-  <div class="bar">
-    <div class="tabs" id="tabs">
-      <button data-type="config" class="on">Configs</button>
-      <button data-type="texture">Texturas</button>
-      <button data-type="mine" id="mineTab" hidden>Minhas publicações</button>
+  </section>
+
+  <section class="feats" id="recursos">
+    <div class="sec-title">
+      <span class="kicker">Arquitetura &amp; Recursos</span>
+      <h2>Desempenho consistente, pronto para jogar.</h2>
+      <p class="muted">Sem gerenciamento manual de dependências, instalação separada de Java ou conflitos entre modificações.</p>
     </div>
-    <label class="search"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar por nome ou autor" autocomplete="off"></label>
-    <select id="sort"><option value="new">Mais novos</option><option value="top">Mais baixados</option></select>
-  </div>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>Nada por aqui ainda. Seja o primeiro a publicar!</p>
-  <div class="more"><button class="btn ghost" id="more" hidden>Carregar mais</button></div>
+    <div class="feat-grid">
+      <article>
+        <div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Otimização de FPS</h3>
+        <p>OptiFine embutido, perfis gráficos calibrados e flags de JVM ajustadas para reduzir engasgos e manter o frame pacing estável.</p>
+      </article>
+      <article>
+        <div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4zM8 19h8M12 15v4"/></svg></div>
+        <h3>Editor de HUD em tempo real</h3>
+        <p>Posicione, redimensione e personalize módulos como CPS, Keystrokes, armadura e poções com pré-visualização instantânea na tela.</p>
+      </article>
+      <article>
+        <div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1.5 6L17 21H7l1.5-12z"/></svg></div>
+        <h3>Cosméticos sincronizados</h3>
+        <p>Capas animadas, asas, bandanas e efeitos visuais de eliminação ou quebra de cama visíveis entre usuários do client.</p>
+      </article>
+      <article>
+        <div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg></div>
+        <h3>Ecossistema da comunidade</h3>
+        <p>Explore, baixe e aplique configs e resource packs enviados por jogadores com um clique pelo launcher ou dentro do jogo.</p>
+      </article>
+      <article>
+        <div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></div>
+        <h3>Mecânicas competitivas</h3>
+        <p>No Hit Delay, Smart Drag, Toggle Sprint, Zoom e Freelook com ajustes granulares para modos de PvP na versão 1.8.9.</p>
+      </article>
+      <article>
+        <div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"/></svg></div>
+        <h3>Gerenciador de contas</h3>
+        <p>Suporte nativo ao login oficial Microsoft e modo offline, permitindo alternar entre perfis sem reiniciar o launcher.</p>
+      </article>
+    </div>
+  </section>
 
-  <div class="steps">
-    <div><b>1</b><h4>Exporte</h4><p>No jogo: Configs → Minhas → botão de documento. No launcher: Comunidade → Publicar. Sai um <code>.json</code> na pasta Downloads.</p></div>
-    <div><b>2</b><h4>Entre com o Google</h4><p>Publicar pede login, para cada item ter dono e só o dono poder apagar. Baixar é livre.</p></div>
-    <div><b>3</b><h4>Envie</h4><p>Config em <code>.json</code> ou textura em <code>.zip</code> (até 39 MB). O ícone do pack vira a capa.</p></div>
-  </div>
-</section>
+  <section class="community" id="comunidade">
+    <div class="sec-head">
+      <div class="sec-title left">
+        <span class="kicker">Comunidade</span>
+        <h2>Configs e texturas verificadas</h2>
+        <p class="muted">Os arquivos publicados aqui ficam disponíveis automaticamente na aba Comunidade do launcher e no menu interno do jogo.</p>
+      </div>
+      <button class="btn primary" id="pubBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        Publicar arquivo
+      </button>
+    </div>
 
-<section class="faq" id="faq">
-  <div class="sec-title">
-    <span class="kicker">Dúvidas</span>
-    <h2>Perguntas frequentes</h2>
-  </div>
-  <details><summary>Preciso instalar o Java?</summary><p>Não. O Java 8 (Eclipse Temurin, OpenJDK) já vem dentro do launcher. Se ele for apagado, o launcher baixa de novo sozinho na hora de jogar.</p></details>
-  <details><summary>Funciona no Linux?</summary><p>Sim. Baixe o <code>.tar.gz</code>, extraia e rode <code>./instalar.sh</code>: ele cria o atalho no menu de aplicativos. O jogo usa a pasta <code>~/.minecraft/aethraclient</code>.</p></details>
-  <details><summary>O Windows mostrou "O Windows protegeu o computador". É seguro?</summary><p>Esse aviso (SmartScreen) aparece para programas novos que ainda não têm certificado de assinatura pago. Clique em "Mais informações" → "Executar assim mesmo". O instalador não pede administrador e instala só na sua pasta de usuário.</p></details>
-  <details><summary>Vai mexer no meu Minecraft ou em outros clients?</summary><p>Não. Tudo do Aethra fica em <code>.minecraft/aethraclient</code>. As bibliotecas e os assets do 1.8.9 são reaproveitados, sem alterar nada dos outros launchers.</p></details>
-  <details><summary>Como publico minha config?</summary><p>Salve a config no jogo (Configs → Minhas → Salvar atual), clique no botão de exportar (documento) e envie o <code>.json</code> aqui pelo botão Publicar.</p></details>
-  <details><summary>Quem pode apagar o que eu publiquei?</summary><p>Só você, na aba "Minhas publicações", entrando com a mesma conta Google.</p></details>
-</section>
+    <div class="bar">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Filtrar publicações">
+        <button type="button" data-type="config" class="on">Configs</button>
+        <button type="button" data-type="texture">Texturas</button>
+        <button type="button" data-type="mine" id="mineTab" hidden>Minhas publicações</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Buscar por nome ou autor..." autocomplete="off" aria-label="Buscar por nome ou autor">
+      </label>
+      <select id="sort" aria-label="Ordenar publicações">
+        <option value="new">Mais recentes</option>
+        <option value="top">Mais baixados</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nenhuma publicação encontrada para este filtro.</p>
+    <div class="more"><button type="button" class="btn ghost" id="more" hidden>Carregar mais</button></div>
+
+    <div class="steps">
+      <div>
+        <b>1</b>
+        <h4>Exporte do jogo</h4>
+        <p>Em <em>Configs → Minhas</em>, use o botão de exportação para gerar um arquivo <code>.json</code> diretamente na sua pasta Downloads.</p>
+      </div>
+      <div>
+        <b>2</b>
+        <h4>Autentique-se</h4>
+        <p>O download é aberto a todos. Para publicar e gerenciar ou remover seus arquivos, entre com sua conta Google.</p>
+      </div>
+      <div>
+        <b>3</b>
+        <h4>Envie para a nuvem</h4>
+        <p>Publique configs em <code>.json</code> ou texturas em <code>.zip</code> (até 39 MB). O ícone <code>pack.png</code> é extraído automaticamente como capa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="sec-title">
+      <span class="kicker">Transparência &amp; Suporte</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <details>
+      <summary>Preciso instalar o Java separadamente?</summary>
+      <p>Não. O launcher já inclui o runtime Eclipse Temurin (Java 8 OpenJDK). Caso algum arquivo do runtime seja removido acidentalmente, o launcher faz a verificação de integridade e restaura automaticamente antes de iniciar o jogo.</p>
+    </details>
+    <details>
+      <summary>Como funciona a instalação no Linux?</summary>
+      <p>Baixe o pacote <code>.tar.gz</code>, extraia os arquivos no diretório desejado e execute <code>./instalar.sh</code> para registrar o atalho no menu de aplicativos. Os dados do client ficam isolados em <code>~/.minecraft/aethraclient</code>.</p>
+    </details>
+    <details>
+      <summary>Por que o Windows SmartScreen exibe um aviso na primeira execução?</summary>
+      <p>O SmartScreen exibe esse alerta padrão para executáveis recentes que ainda não possuem certificado comercial EV (Extended Validation). O instalador opera apenas no diretório do usuário, sem solicitar elevação de administrador. Para prosseguir, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
+    </details>
+    <details>
+      <summary>O Aethra modifica minha pasta .minecraft ou outros launchers?</summary>
+      <p>Não. Toda a estrutura de mods, configurações e perfis é mantida de forma isolada em <code>.minecraft/aethraclient</code>. Apenas as bibliotecas base e os assets oficiais da versão 1.8.9 são compartilhados em modo de leitura para economizar espaço em disco.</p>
+    </details>
+    <details>
+      <summary>Como funciona a segurança da minha conta Microsoft?</summary>
+      <p>O login utiliza o fluxo oficial OAuth2 da Microsoft. Suas credenciais nunca são digitadas ou armazenadas pelo launcher — apenas o token de sessão necessário para autenticar nos servidores do Minecraft é mantido localmente.</p>
+    </details>
+    <details>
+      <summary>Quem pode editar ou remover os itens que eu publicar?</summary>
+      <p>Cada publicação é vinculada exclusivamente ao UID da conta Google autenticada no momento do envio. Apenas você pode remover seus itens através da aba <em>Minhas publicações</em>.</p>
+    </details>
+  </section>
 </main>
 
 <footer class="foot">
-  <div class="brand small"><img src="logo.png" alt=""><span>Aethra <b>Client</b></span></div>
-  <p class="muted">Aethra Client não é afiliado à Mojang ou à Microsoft. Minecraft é marca da Mojang Studios.</p>
-  <p><a href="#" id="repoLink">Versões e notas</a> · <a href="privacidade.html">Privacidade</a></p>
+  <div class="brand small">
+    <img src="logo.png" alt="" width="22" height="22">
+    <span>Aethra <b>Client</b></span>
+  </div>
+  <p class="muted">Aethra Client é um projeto independente e não possui afiliação, patrocínio ou endosso da Mojang Studios ou da Microsoft.</p>
+  <p><a href="#" id="repoLink">Notas de lançamento</a> · <a href="privacidade.html">Política de Privacidade</a></p>
 </footer>
 
-<dialog id="pub">
+<dialog id="pub" aria-labelledby="pubTitle">
   <form method="dialog" id="pubForm">
-    <h3>Publicar na comunidade</h3>
-    <div class="seg" id="pubType">
-      <button type="button" data-type="config" class="on">Config</button>
-      <button type="button" data-type="texture">Textura</button>
+    <h3 id="pubTitle">Publicar na comunidade</h3>
+    <div class="seg" id="pubType" role="group" aria-label="Tipo de publicação">
+      <button type="button" data-type="config" class="on">Config (.json)</button>
+      <button type="button" data-type="texture">Textura (.zip)</button>
     </div>
-    <label class="drop">Arquivo
+    <label class="drop">
+      Arquivo
       <input type="file" id="pubFile" accept=".json" required>
       <small class="muted" id="pubHint"></small>
     </label>
-    <label>Nome <input id="pubName" maxlength="40" required></label>
-    <label>Descrição <textarea id="pubDesc" maxlength="300" rows="3"></textarea></label>
-    <label>Seu nick no Minecraft <input id="pubAuthor" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" required></label>
-    <p class="err" id="pubErr"></p>
+    <label>
+      Nome da publicação
+      <input id="pubName" maxlength="40" placeholder="Ex.: BedWars 1.8.9 Competitivo" required>
+    </label>
+    <label>
+      Descrição
+      <textarea id="pubDesc" maxlength="300" rows="3" placeholder="Descreva brevemente o estilo, resolução ou foco da config..."></textarea>
+    </label>
+    <label>
+      Seu nick no Minecraft
+      <input id="pubAuthor" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" placeholder="Ex.: Player_123" required>
+    </label>
+    <p class="err" id="pubErr" role="alert"></p>
     <div class="row">
       <button type="button" class="btn ghost" id="pubCancel">Cancelar</button>
       <button type="submit" class="btn primary" id="pubSend">Publicar</button>
@@ -140,7 +245,7 @@
   </form>
 </dialog>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
