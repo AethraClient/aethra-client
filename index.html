@@ -48,6 +48,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
           Linux (.tar.gz)
         </a>
+        <a class="btn ghost big" id="dlAndroid" href="#android">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          Android
+        </a>
       </div>
       <p class="meta-line" id="dlInfo">Windows 10/11 (64-bit) · Instalação em nível de usuário · Eclipse Temurin Java 8 incluso</p>
       <ul class="trust">
@@ -184,6 +188,17 @@
     <details>
       <summary>Como funciona a instalação no Linux?</summary>
       <p>Baixe o pacote <code>.tar.gz</code>, extraia os arquivos no diretório desejado e execute <code>./instalar.sh</code> para registrar o atalho no menu de aplicativos. Os dados do client ficam isolados em <code>~/.minecraft/aethraclient</code>.</p>
+    </details>
+    <details id="android">
+      <summary>Como jogar no Android?</summary>
+      <p>O Aethra roda no celular como um mod, dentro de um launcher de Minecraft Java para Android (por exemplo o <strong>PojavLauncher</strong> ou o <strong>Zalith Launcher</strong>, gratuitos e de código aberto). Você precisa ter o Minecraft Java Edition.</p>
+      <ol>
+        <li>Instale um desses launchers e entre com a sua conta Microsoft nele.</li>
+        <li>Crie uma instalação do <strong>Minecraft 1.8.9</strong> com <strong>Legacy Fabric</strong>.</li>
+        <li>Baixe o <a id="dlAndroid2" href="#">arquivo do Aethra para Android (.jar)</a> e coloque na pasta <code>mods</code> dessa instalação.</li>
+        <li>Abra o jogo: os mods, a HUD, os cosméticos e a comunidade ficam no menu do Aethra.</li>
+      </ol>
+      <p>Recomendado celular com 4 GB de RAM ou mais. No Android o OptiFine não vem junto, e a skin e os cosméticos são escolhidos dentro do jogo. A versão para Android ainda é <strong>Beta</strong>.</p>
     </details>
     <details>
       <summary>Por que o Windows SmartScreen exibe um aviso na primeira execução?</summary>

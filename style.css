@@ -203,3 +203,5 @@ dialog small { font-weight: 400; }
   .auth span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+details ol { margin: 0; padding: 0 22px 16px 44px; color: var(--text2); }
+details ol li { margin: 4px 0; }
