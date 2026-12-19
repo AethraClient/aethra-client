@@ -1,0 +1,31 @@
+{
+  "releases": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-19",
+      "channels": {
+        "normal": "2026-12-29",
+        "seguro": "2027-01-05"
+      },
+      "page": "https://github.com/AethraClient/aethra-client/releases/tag/v1.0.1",
+      "notes": [
+        "FPS: corrigido o limite de ~280 FPS (OptiFine verificando erros do GL).",
+        "Contorno da mão bem mais leve.",
+        "Menos lag: skin, GC e limite de FPS em segundo plano.",
+        "Discord: reconexão mais rápida.",
+        "Nova tela de pausa e nova tela de vídeo.",
+        "Atualização com tela de progresso do Aethra."
+      ],
+      "windows": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.1/AethraClientSetup.exe",
+        "sha256": "080c2364bc4a07dfe9f953150c04b6d8804eb9206b1ffb60621acee814d62561",
+        "size": 167422976
+      },
+      "linux": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.1/AethraClient-linux-x64.tar.gz",
+        "sha256": "24974c09e737afc9f0f56d87516fdca2c0b152724984a83b26f9260c309c718b",
+        "size": 162636941
+      }
+    }
+  ]
+}
