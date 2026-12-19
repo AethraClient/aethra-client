@@ -21,18 +21,19 @@ $('#dlAndroid2').href = $('#dlAndroid').href = ANDROID;
 const isAndroid = /Android/.test(navigator.userAgent);
 // o botão Android só baixa o arquivo (o passo a passo fica aberto mais abaixo)
 $('#dlAndroid').onclick = () => { $('#android').open = true; };
-if (isAndroid) { $('#dl').classList.replace('primary', 'ghost'); $('#dlAndroid').classList.replace('ghost', 'primary'); $('#dl').parentNode.prepend($('#dlAndroid'));
+if (isAndroid) {
   $('#dlInfo').innerHTML = 'Android (Beta) · funciona dentro de um launcher Java para Android · veja o passo a passo abaixo'; }
 const isLinux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
-if (isLinux) { $('#dl').classList.replace('primary', 'ghost'); $('#dlLinux').classList.replace('ghost', 'primary'); $('#dl').parentNode.prepend($('#dlLinux'));
+if (isLinux) {
   $('#dlInfo').innerHTML = 'Linux x64 · extraia e rode <code>./AethraClient/instalar.sh</code> · Java 8 incluso'; }
 fetch(`https://api.github.com/repos/${C.repo}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => {
   if (!j) { // ainda sem versão publicada: aponta para a página de versões em vez de dar 404
     $('#dl').href = $('#dlLinux').href = $('#dlAndroid2').href = $('#dlAndroid').href = REL; return; }
   $('#ver').textContent = String(j.tag_name || '').replace(/^v/, '') || '1.0.0';
-  const as = j.assets || [], w = as.find(a => a.name === 'AethraClientSetup.exe'), l = as.find(a => a.name === 'AethraClient-linux-x64.tar.gz');
+  const as = j.assets || [], w = as.find(a => /^AethraClientSetup.*\.exe$/i.test(a.name)), l = as.find(a => /^AethraClient-linux-x64.*\.tar\.gz$/i.test(a.name)), an = as.find(a => /^AethraClient-Android.*\.jar$/i.test(a.name));
+  if (w) $('#dl').href = w.browser_download_url; if (l) $('#dlLinux').href = l.browser_download_url; if (an) $('#dlAndroid2').href = $('#dlAndroid').href = an.browser_download_url;
   if (!w) $('#dl').href = REL; if (!l) $('#dlLinux').href = REL;
-  if (!as.find(a => a.name === 'AethraClient-Android.jar')) $('#dlAndroid2').href = $('#dlAndroid').href = REL;
+  if (!an) $('#dlAndroid2').href = $('#dlAndroid').href = REL;
   const total = as.reduce((n, a) => n + (a.download_count || 0), 0);
   const cur = isLinux ? l : w;
   if (cur && !isAndroid) $('#dlInfo').innerHTML = (isLinux ? 'Linux x64 · ' : 'Windows 10/11 · ') + fmtSize(cur.size) + ' · ' + total.toLocaleString('pt-BR') + ' downloads · Java 8 incluso' + (isLinux ? ' · <code>./AethraClient/instalar.sh</code>' : ' · sem administrador');
