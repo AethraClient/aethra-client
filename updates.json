@@ -13,12 +13,13 @@
         "Contorno da mão bem mais leve.",
         "Menos lag: skin, GC e limite de FPS em segundo plano.",
         "Discord: reconexão mais rápida.",
-        "Nova tela de pausa e nova tela de vídeo."
+        "Nova tela de pausa e nova tela de vídeo.",
+        "Atualização com a página Aethra Updates e instalação segura (não deixa o jogo vazio se falhar)."
       ],
       "windows": {
         "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.1/AethraClientSetup.exe",
-        "sha256": "ebc6e41e1a80e01661f9640a5c00f60f99b628df5b1f8614bf3e759895456620",
-        "size": 167419392
+        "sha256": "1f39dd975c41b3f5609a05b4e6fb0023490deeeab07e7fcb233433d4587fd14b",
+        "size": 167424000
       },
       "linux": {
         "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.1/AethraClient-linux-x64.tar.gz",
