@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aethra Painel</title>
+  <meta name="description" content="Aethra Painel: sua skin, seus cosméticos e a loja do Aethra Client.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="painel/painel.css">
+</head>
+<body>
+<div class="bgfx"></div>
+
+<!-- ===================== entrar ===================== -->
+<main id="login" class="login" hidden>
+  <a class="login-back" href="index.html">← Voltar ao site</a>
+  <div class="login-card">
+    <img src="logo.png" alt="" class="login-logo">
+    <h1>Aethra <span>Painel</span></h1>
+    <p class="sub">Sua skin, seus cosméticos e a loja do Aethra Client.</p>
+    <form id="loginForm" autocomplete="off">
+      <label>Nick do Minecraft
+        <input id="lgNick" maxlength="16" placeholder="SeuNick" spellcheck="false" required>
+      </label>
+      <label>Código do jogo
+        <input id="lgCode" inputmode="numeric" maxlength="7" placeholder="000 000" required>
+      </label>
+      <p id="lgErr" class="err" hidden></p>
+      <button class="btn primary big" id="lgBtn" type="submit">Entrar</button>
+    </form>
+    <div class="how">
+      <b>Como pegar o código</b>
+      <ol>
+        <li>Abra o <b>Aethra Client</b> com o seu nick.</li>
+        <li>No menu, clique em <b>Missões Diárias</b> → <b>Aethra Painel</b>.</li>
+        <li>Clique em <b>Gerar código</b> e digite aqui. Ele vale 10 minutos.</li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== painel ===================== -->
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="me">
+      <canvas id="meHead" width="40" height="40"></canvas>
+      <div><b id="meName">—</b><small>Jogador</small></div>
+    </div>
+    <nav id="nav">
+      <small class="navh">Principal</small>
+      <a data-page="home" class="on"><i>◆</i>Painel</a>
+      <a data-page="cos"><i>✦</i>Cosméticos</a>
+      <a data-page="shop"><i>◈</i>Loja</a>
+      <a data-page="skin"><i>▣</i>Skin</a>
+      <small class="navh">Conta</small>
+      <a data-page="log"><i>↺</i>Atividades</a>
+      <a data-page="acc"><i>⚙</i>Conta</a>
+      <a id="logout"><i>⇥</i>Sair</a>
+    </nav>
+    <a class="btn ghost home" href="index.html">⌂ Site do Aethra</a>
+  </aside>
+
+  <section class="main">
+    <header class="bar">
+      <div><small id="crumb">Páginas / Painel</small><h2 id="title">Painel</h2></div>
+      <div class="coins" title="Suas moedas (ganhe nas missões diárias)"><img src="painel/coin.png" alt=""><b id="coins">0</b></div>
+    </header>
+
+    <!-- painel -->
+    <div class="page" id="p-home">
+      <div class="cards">
+        <div class="stat"><i class="ic blue">👤</i><small>Seu nick</small><b id="stName">—</b><span>Precisa ser o mesmo do jogo</span></div>
+        <div class="stat"><i class="ic gold"><img src="painel/coin.png" alt=""></i><small>Moedas</small><b id="stCoins">0</b><span>Ganhe nas <em>missões diárias</em> do jogo</span></div>
+        <div class="stat"><i class="ic purple">✦</i><small>Itens da loja</small><b id="stOwned">0</b><span>Compre na <a data-go="shop">loja</a></span></div>
+        <div class="stat"><i class="ic green">⏱</i><small>Conta desde</small><b id="stSince">—</b><span>No Aethra Client</span></div>
+      </div>
+      <div class="two">
+        <div class="box">
+          <h3>Equipado agora</h3>
+          <div id="worn" class="worn"></div>
+          <p class="hint">Mudou aqui? O jogo atualiza sozinho em até 1 minuto.</p>
+        </div>
+        <div class="box">
+          <h3>Atividades recentes</h3>
+          <ul id="logShort" class="log"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- cosméticos e loja (mesma grade) -->
+    <div class="page cosp" id="p-cos" hidden>
+      <div class="cosmain">
+        <div class="tabs" id="tabs"></div>
+        <div class="filters">
+          <input id="q" placeholder="Buscar pelo nome..." spellcheck="false">
+          <div class="seg" id="seg"><button data-f="all" class="on">Todos</button><button data-f="mine">Meus</button><button data-f="locked">Bloqueados</button></div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div class="viewer">
+        <canvas id="view3d"></canvas>
+        <div class="vinfo">
+          <b id="vName">Prévia</b>
+          <p id="vDesc">Clique num cosmético para ver aqui.</p>
+          <div id="vAct"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- skin -->
+    <div class="page" id="p-skin" hidden>
+      <div class="two">
+        <div class="box">
+          <h3>Trocar a skin</h3>
+          <p class="hint">PNG de 64x64 (ou 64x32), como as skins do Minecraft. Os outros jogadores do Aethra veem também.</p>
+          <label class="drop" id="drop"><input type="file" id="skinFile" accept="image/png" hidden><b>Escolher PNG</b><span>ou arraste o arquivo aqui</span></label>
+          <div class="row"><label class="chk"><input type="checkbox" id="slim"> Braços finos (modelo Alex)</label></div>
+          <div class="row"><button class="btn primary" id="skinSave" disabled>Salvar skin</button><button class="btn ghost" id="skinReset">Voltar para a skin da conta</button></div>
+          <p id="skinMsg" class="hint"></p>
+        </div>
+        <div class="box viewer small"><canvas id="skin3d"></canvas></div>
+      </div>
+    </div>
+
+    <!-- atividades -->
+    <div class="page" id="p-log" hidden>
+      <div class="box"><h3>Atividades da conta</h3><ul id="logFull" class="log"></ul></div>
+    </div>
+
+    <!-- conta -->
+    <div class="page" id="p-acc" hidden>
+      <div class="two">
+        <div class="box">
+          <h3>Trocou de PC?</h3>
+          <p class="hint">A conta fica presa ao PC onde você abriu o Aethra pela primeira vez (ninguém usa o seu nick no lugar).
+            Se trocou de PC ou reinstalou o Windows, libere aqui: o próximo PC que abrir o Aethra com o seu nick fica com a conta, com as moedas e os itens.</p>
+          <button class="btn danger" id="release">Liberar outro PC</button>
+          <p id="relMsg" class="hint"></p>
+        </div>
+        <div class="box">
+          <h3>Sessão</h3>
+          <p class="hint">Você fica conectado neste navegador por 30 dias.</p>
+          <button class="btn ghost" id="logout2">Sair deste navegador</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="config.js"></script>
+<script src="painel/skin3d.js"></script>
+<script src="painel/painel.js"></script>
+</body>
+</html>
