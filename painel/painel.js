@@ -440,11 +440,6 @@
   $('#slim').onchange = showSkin;
   $('#skinSave').onclick = () => newSkin && saveSkin(false);
   $('#skinReset').onclick = () => saveSkin(true);
-  $('#release').onclick = async () => {
-    if (!confirm('Liberar a conta para outro PC? O PC atual deixa de mexer nas moedas até abrir o Aethra de novo e registrar.')) return;
-    try { ME = Object.assign(ME, await rpc('aethra_release_device', { p_name: S.name, p_token: S.token })); $('#relMsg').textContent = 'Pronto: abra o Aethra no PC novo com o seu nick.'; render0(); }
-    catch (e) { toast(e.message, true); }
-  };
 
   window.addEventListener('hashchange', () => { const p = location.hash.slice(1); if (ME && ['home', 'cos', 'shop', 'skin', 'log', 'acc'].includes(p) && !$('#p-' + (p === 'shop' ? 'cos' : p)).hidden === false) go(p); });
   loadS();
