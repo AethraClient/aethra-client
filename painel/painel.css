@@ -141,3 +141,7 @@ nav a.on i { color: var(--ac3); }
   .app { grid-template-columns: 1fr; } .side { position: static; height: auto; } nav { flex-direction: row; flex-wrap: wrap; } .navh { display: none; }
   nav a { border-left: 0; padding: 8px 12px; } .side .home { display: none; } .main { padding: 14px; }
 }
+
+.homeview { padding: 0; }
+.homeview canvas { height: 300px; }
+.log li .when { color: var(--mu); }

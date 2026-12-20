@@ -17,7 +17,7 @@
   <div class="login-card">
     <img src="logo.png" alt="" class="login-logo">
     <h1>Aethra <span>Painel</span></h1>
-    <p class="sub">Sua skin, seus cosméticos e a loja do Aethra Client.</p>
+    <p class="sub">Sua conta do Aethra Client: skin, cosméticos e acessos.</p>
     <form id="loginForm" autocomplete="off">
       <label>Nick do Minecraft
         <input id="lgNick" maxlength="16" placeholder="SeuNick" spellcheck="false" required>
@@ -50,7 +50,6 @@
       <small class="navh">Principal</small>
       <a data-page="home" class="on"><i>◆</i>Painel</a>
       <a data-page="cos"><i>✦</i>Cosméticos</a>
-      <a data-page="shop"><i>◈</i>Loja</a>
       <a data-page="skin"><i>▣</i>Skin</a>
       <small class="navh">Conta</small>
       <a data-page="log"><i>↺</i>Atividades</a>
@@ -63,26 +62,25 @@
   <section class="main">
     <header class="bar">
       <div><small id="crumb">Páginas / Painel</small><h2 id="title">Painel</h2></div>
-      <div class="coins" title="Suas moedas (ganhe nas missões diárias)"><img src="painel/coin.png" alt=""><b id="coins">0</b></div>
     </header>
 
     <!-- painel -->
     <div class="page" id="p-home">
       <div class="cards">
         <div class="stat"><i class="ic blue">👤</i><small>Seu nick</small><b id="stName">—</b><span>Precisa ser o mesmo do jogo</span></div>
-        <div class="stat"><i class="ic gold"><img src="painel/coin.png" alt=""></i><small>Moedas</small><b id="stCoins">0</b><span>Ganhe nas <em>missões diárias</em> do jogo</span></div>
-        <div class="stat"><i class="ic purple">✦</i><small>Itens da loja</small><b id="stOwned">0</b><span>Compre na <a data-go="shop">loja</a></span></div>
+        <div class="stat"><i class="ic purple">🕒</i><small>Último acesso ao jogo</small><b id="stLast">—</b><span id="stLastH">—</span></div>
+        <div class="stat"><i class="ic gold">✦</i><small>Cosméticos equipados</small><b id="stWorn">0</b><span>Todos grátis — <a data-go="cos">escolher</a></span></div>
         <div class="stat"><i class="ic green">⏱</i><small>Conta desde</small><b id="stSince">—</b><span>No Aethra Client</span></div>
       </div>
       <div class="two">
+        <div class="box viewer small homeview"><canvas id="home3d"></canvas><div class="vinfo"><b>Você no jogo</b><p>Arraste para girar. <a data-go="skin">Trocar skin</a></p></div></div>
         <div class="box">
           <h3>Equipado agora</h3>
           <div id="worn" class="worn"></div>
           <p class="hint">Mudou aqui? O jogo atualiza sozinho em até 1 minuto.</p>
-        </div>
-        <div class="box">
-          <h3>Atividades recentes</h3>
+          <h3 style="margin-top:18px">Últimos acessos</h3>
           <ul id="logShort" class="log"></ul>
+          <a data-go="log" class="hint">Ver tudo →</a>
         </div>
       </div>
     </div>
@@ -124,7 +122,7 @@
 
     <!-- atividades -->
     <div class="page" id="p-log" hidden>
-      <div class="box"><h3>Atividades da conta</h3><ul id="logFull" class="log"></ul></div>
+      <div class="box"><h3>Atividades da conta</h3><p class="hint">Entradas no jogo e no painel, trocas de skin e de PC, com data e hora.</p><ul id="logFull" class="log"></ul></div>
     </div>
 
     <!-- conta -->

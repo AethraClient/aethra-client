@@ -103,7 +103,8 @@
   function go(page) {
     $$('#nav a[data-page]').forEach(a => a.classList.toggle('on', a.dataset.page === page));
     $$('.page').forEach(p => p.hidden = true);
-    const names = { home: 'Painel', cos: 'Cosméticos', shop: 'Loja', skin: 'Skin', log: 'Atividades', acc: 'Conta' };
+    if (page === 'shop') page = 'cos';
+    const names = { home: 'Painel', cos: 'Cosméticos', skin: 'Skin', log: 'Atividades', acc: 'Conta' };
     $('#title').textContent = names[page]; $('#crumb').textContent = 'Páginas / ' + names[page];
     if (page === 'cos' || page === 'shop') {
       mode = page; $('#p-cos').hidden = false;
@@ -116,8 +117,7 @@
 
   function render() {
     $('#meName').textContent = ME.name; $('#stName').textContent = ME.name;
-    $('#coins').textContent = ME.coins.toLocaleString('pt-BR'); $('#stCoins').textContent = ME.coins.toLocaleString('pt-BR');
-    $('#stOwned').textContent = ME.owned.length;
+    stats();
     $('#stSince').textContent = new Date(ME.since).toLocaleDateString('pt-BR');
     drawHead($('#meHead'), skinImg);
     const w = $('#worn'); w.innerHTML = '';
@@ -126,14 +126,29 @@
       d.innerHTML = '<small></small><b></b>'; d.querySelector('small').textContent = label; d.querySelector('b').textContent = id ? nameOf(id) : '—';
       w.append(d);
     }
-    renderLog($('#logShort'), 6); renderLog($('#logFull'), 30);
+    renderLog($('#logShort'), 5, true); renderLog($('#logFull'), 30);
     const page = (location.hash || '#home').slice(1);
     go(['home', 'cos', 'shop', 'skin', 'log', 'acc'].includes(page) ? page : 'home');
   }
 
-  function renderLog(ul, n) {
+  function stats() {
+    const ll = ME.last_login ? new Date(ME.last_login) : null;
+    $('#stLast').textContent = ll ? ll.toLocaleDateString('pt-BR') : 'Ainda não';
+    $('#stLastH').textContent = ll ? 'às ' + ll.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : 'Abra o Aethra Client';
+    $('#stWorn').textContent = Object.values(ME.cosmetics || {}).filter(Boolean).length;
+    homeView();
+  }
+  let homeViewer = null;
+  async function homeView() {
+    if (!window.Skin3D) return;
+    if (!homeViewer) try { homeViewer = Skin3D.create($('#home3d')); } catch { return; }
+    const [cape, bandana, wings] = await Promise.all([cosImg(wornId('cape')), cosImg(wornId('bandana')), cosImg(wornId('wings'))]);
+    homeViewer.set({ skin: skinImg, slim: !!ME.slim, cape, bandana, wings, effect: wornId('effect'), kill: null });
+  }
+
+  function renderLog(ul, n, onlyLogins) {
     ul.innerHTML = '';
-    for (const l of (ME.log || []).slice(0, n)) {
+    for (const l of (ME.log || []).filter(l => !onlyLogins || /^Entrou/.test(l.what)).slice(0, n)) {
       const li = document.createElement('li');
       const what = l.what.replace(/^Comprou (\S+)/, (m, id) => 'Comprou ' + nameOf(id));
       li.innerHTML = '<b></b><small></small>';
@@ -156,7 +171,7 @@
       b.onclick = () => { tab = t; pick = null; renderCos(); };
       tabs.append(b);
     }
-    $('#seg').hidden = mode === 'shop';
+    $('#seg').hidden = true;
     const q = $('#q').value.trim().toLowerCase();
     let items = CAT.filter(c => inTab(c, tab) && (mode === 'cos' || c.id in PRICES));
     if (q) items = items.filter(c => c.name.toLowerCase().includes(q));
@@ -220,8 +235,8 @@
     catch (e) { toast(e.message, true); }
   }
   function render0() {
-    $('#coins').textContent = ME.coins.toLocaleString('pt-BR'); $('#stCoins').textContent = ME.coins.toLocaleString('pt-BR'); $('#stOwned').textContent = ME.owned.length;
-    renderLog($('#logShort'), 6); renderLog($('#logFull'), 30);
+    stats();
+    renderLog($('#logShort'), 5, true); renderLog($('#logFull'), 30);
     const w = $('#worn').children; Object.keys(SLOT).forEach((k, i) => { const id = wornId(k); if (w[i]) w[i].querySelector('b').textContent = id ? nameOf(id) : '—'; });
     renderCos();
   }
