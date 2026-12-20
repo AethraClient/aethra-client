@@ -1,6 +1,35 @@
 {
   "releases": [
     {
+      "version": "1.0.2.2",
+      "date": "2026-12-20",
+      "channels": {
+        "normal": "2026-12-30",
+        "seguro": "2027-01-06"
+      },
+      "page": "https://github.com/AethraClient/aethra-client/releases/tag/v1.0.2.2",
+      "notes": [
+        "Aethra Painel no site: conta, cosméticos, últimos acessos, prévia 3D e troca de skin",
+        "Verificação em 2 etapas com app autenticador",
+        "Nick funciona em qualquer PC",
+        "Cosméticos grátis no beta e 400 moedas de bônus",
+        "15 kills finais novas e kills melhoradas",
+        "Auras novas: Bolhas, Flores e Dragão",
+        "Fonte do Nick: 15 fontes",
+        "Otimizações com muita gente por perto"
+      ],
+      "windows": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.2/AethraClientSetup.exe",
+        "sha256": "b63fa0155d930d99b18f5fc7befd31b8fcac175ac991b4576d4e54241a006594",
+        "size": 186458624
+      },
+      "linux": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.2/AethraClient-linux-x64.tar.gz",
+        "sha256": "443dc66db3ad7a98cf57c17c394b317e1b030579e213f042ed6d4e7d1bb18a81",
+        "size": 181578066
+      }
+    },
+    {
       "version": "1.0.2.1",
       "date": "2026-12-19",
       "channels": {
