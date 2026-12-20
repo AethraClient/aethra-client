@@ -33,6 +33,8 @@
     return r.json();
   }
   function friendly(m) {
+    if (/código de verificação errado/.test(m)) return 'Código do app autenticador errado.';
+    if (/muitas tentativas/.test(m)) return 'Muitas tentativas erradas. Espere 10 minutos.';
     if (/código errado/.test(m)) return 'Código errado. Confira os 6 números do jogo.';
     if (/inválido ou vencido/.test(m)) return 'Código inválido para esse nick ou já vencido. O nick precisa ser o mesmo que gerou o código no jogo.';
     if (/não autorizado/.test(m)) return 'Sessão expirada. Entre de novo.';
@@ -56,10 +58,16 @@
     if (code.length !== 6) { err.textContent = 'O código tem 6 números.'; err.hidden = false; return; }
     $('#lgBtn').disabled = true;
     try {
-      const tok = await rpc('aethra_link_finish', { p_name: nick, p_code: code });
+      const totp = $('#lgTotp').value.replace(/\D/g, '');
+      const tok = await rpc('aethra_link_finish', { p_name: nick, p_code: code, p_totp: totp || null });
+      if (tok === '') throw new Error('Código do app autenticador errado.');
       S = { name: nick, token: tok }; saveS();
       await start();
-    } catch (ex) { err.textContent = ex.message; err.hidden = false; }
+    } catch (ex) {
+      if (/precisa do código de verificação/.test(ex.message)) { $('#lgTotpBox').hidden = false; $('#lgTotp').focus(); err.textContent = 'Esta conta tem verificação em 2 etapas: digite o código do app autenticador.'; }
+      else err.textContent = ex.message;
+      err.hidden = false;
+    }
     $('#lgBtn').disabled = false;
   }
 
@@ -112,6 +120,7 @@
       ensureViewer(); renderCos();
     } else $('#p-' + page).hidden = false;
     if (page === 'skin') renderSkin();
+    if (page === 'acc') renderTwofa();
     history.replaceState(null, '', '#' + page);
   }
 
@@ -380,6 +389,40 @@
       drawHead($('#meHead'), skinImg); showSkin(); render0();
     } catch (e) { toast(e.message, true); }
   }
+
+  // ---------- verificação em 2 etapas ----------
+  function renderTwofa() {
+    const on = !!ME.twofa;
+    $('#tfState').textContent = on ? 'Ligada' : 'Desligada'; $('#tfState').className = 'pill' + (on ? ' on' : '');
+    $('#tfOn').hidden = !on; $('#tfOff').hidden = on || !$('#tfSetup').hidden;
+  }
+  const codeOf = el => el.value.replace(/\D/g, '');
+  $('#tfStart').onclick = async () => {
+    try {
+      const r = await rpc('aethra_2fa_setup', { p_name: S.name, p_token: S.token });
+      const url = 'otpauth://totp/Aethra:' + encodeURIComponent(r.label) + '?secret=' + r.secret + '&issuer=Aethra'; // 6 dígitos e 30 s são o padrão
+      AethraQR.draw($('#tfQr'), url);
+      $('#tfKey').textContent = r.secret.replace(/(.{4})/g, '$1 ').trim();
+      $('#tfSetup').hidden = false; $('#tfOff').hidden = true; $('#tfMsg').textContent = ''; $('#tfCode').focus();
+    } catch (e) { toast(e.message, true); }
+  };
+  $('#tfCancel').onclick = () => { $('#tfSetup').hidden = true; renderTwofa(); };
+  $('#tfConfirm').onclick = async () => {
+    try {
+      const r = await rpc('aethra_2fa_enable', { p_name: S.name, p_token: S.token, p_code: codeOf($('#tfCode')) });
+      if (r && r.error) throw new Error(friendly(r.error));
+      ME = Object.assign(ME, r); $('#tfSetup').hidden = true; $('#tfCode').value = '';
+      $('#tfMsg').textContent = 'Pronto! Na próxima vez que jogar, o launcher vai pedir o código.'; renderTwofa(); render0();
+    } catch (e) { $('#tfMsg').textContent = e.message; }
+  };
+  $('#tfDisable').onclick = async () => {
+    try {
+      const r = await rpc('aethra_2fa_disable', { p_name: S.name, p_token: S.token, p_code: codeOf($('#tfOffCode')) });
+      if (r && r.error) throw new Error(friendly(r.error));
+      ME = Object.assign(ME, r); $('#tfOffCode').value = ''; $('#tfMsg').textContent = 'Verificação desligada.'; renderTwofa(); render0();
+    } catch (e) { $('#tfMsg').textContent = e.message; }
+  };
+  for (const id of ['#lgTotp', '#tfCode', '#tfOffCode']) $(id).addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 6); e.target.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; });
 
   // ---------- ligar ----------
   $('#loginForm').addEventListener('submit', login);

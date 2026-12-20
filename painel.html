@@ -25,6 +25,9 @@
       <label>Código do jogo
         <input id="lgCode" inputmode="numeric" maxlength="7" placeholder="000 000" required>
       </label>
+      <label id="lgTotpBox" hidden>Código do app autenticador
+        <input id="lgTotp" inputmode="numeric" maxlength="7" placeholder="000 000">
+      </label>
       <p id="lgErr" class="err" hidden></p>
       <button class="btn primary big" id="lgBtn" type="submit">Entrar</button>
     </form>
@@ -127,7 +130,33 @@
 
     <!-- conta -->
     <div class="page" id="p-acc" hidden>
-      <div class="two">
+      <div class="box twofa" id="twofaBox">
+        <h3>Verificação em 2 etapas <span id="tfState" class="pill">Desligada</span></h3>
+        <p class="hint">Protege a sua conta pirata: para jogar com o seu nick no Aethra (e para entrar aqui no painel) vai precisar do código de 6 números do app autenticador do seu celular
+          (Google Authenticator, Microsoft Authenticator, Authy...). Cada PC fica lembrado por 30 dias.</p>
+        <div id="tfOff">
+          <button class="btn primary" id="tfStart">Ligar verificação em 2 etapas</button>
+        </div>
+        <div id="tfSetup" hidden>
+          <div class="tfgrid">
+            <canvas id="tfQr" width="200" height="200"></canvas>
+            <div>
+              <ol class="tfsteps">
+                <li>Abra o app autenticador no celular e toque em <b>adicionar</b> (+).</li>
+                <li>Escaneie o QR code. Sem câmera? Digite a chave: <code id="tfKey"></code></li>
+                <li>Digite o código de 6 números que aparecer no app:</li>
+              </ol>
+              <div class="row"><input id="tfCode" class="code-in" inputmode="numeric" maxlength="7" placeholder="000 000"><button class="btn primary" id="tfConfirm">Confirmar</button><button class="btn ghost" id="tfCancel">Cancelar</button></div>
+            </div>
+          </div>
+        </div>
+        <div id="tfOn" hidden>
+          <p class="hint">Ligada. Para desligar, digite um código do app:</p>
+          <div class="row"><input id="tfOffCode" class="code-in" inputmode="numeric" maxlength="7" placeholder="000 000"><button class="btn danger" id="tfDisable">Desligar</button></div>
+        </div>
+        <p id="tfMsg" class="hint"></p>
+      </div>
+      <div class="two" style="margin-top:18px">
         <div class="box">
           <h3>Trocou de PC?</h3>
           <p class="hint">A conta fica presa ao PC onde você abriu o Aethra pela primeira vez (ninguém usa o seu nick no lugar).
@@ -149,6 +178,7 @@
 
 <script src="config.js"></script>
 <script src="painel/skin3d.js"></script>
+<script src="painel/qr.js"></script>
 <script src="painel/painel.js"></script>
 </body>
 </html>

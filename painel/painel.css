@@ -145,3 +145,12 @@ nav a.on i { color: var(--ac3); }
 .homeview { padding: 0; }
 .homeview canvas { height: 300px; }
 .log li .when { color: var(--mu); }
+
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--mu); margin-left: 8px; vertical-align: middle; }
+.pill.on { background: rgba(74,222,128,.16); color: var(--green); }
+.tfgrid { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; margin-top: 8px; }
+.tfgrid canvas { width: 200px; height: 200px; border-radius: 12px; image-rendering: pixelated; }
+.tfsteps { margin: 0 0 6px; padding-left: 18px; color: var(--tx2); font-size: 13px; } .tfsteps li { margin: 6px 0; }
+.tfsteps code { background: var(--bg1); border: 1px solid var(--ln); padding: 2px 6px; border-radius: 6px; color: var(--ac3); font-size: 12px; user-select: all; }
+.code-in { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--ln); background: var(--bg1); color: var(--tx); font: 600 18px Poppins, sans-serif; letter-spacing: .2em; width: 150px; text-align: center; outline: none; }
+.code-in:focus { border-color: var(--ac); }
