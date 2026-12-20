@@ -1,6 +1,30 @@
 {
   "releases": [
     {
+      "version": "1.0.2.4",
+      "date": "2026-12-20",
+      "channels": {
+        "normal": "2026-12-30",
+        "seguro": "2027-01-06"
+      },
+      "page": "https://github.com/AethraClient/aethra-client/releases/tag/v1.0.2.4",
+      "notes": [
+        "Tela Início com Novidades de cada versão",
+        "Prévia das kills e kills finais em 3D na aba Skins",
+        "Correção da atualização automática que às vezes baixava o instalador corrompido"
+      ],
+      "windows": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.4/AethraClientSetup.exe",
+        "sha256": "ba7458185938712dbb855b508df3d453c0f9d2407540d811e1785216ec54521e",
+        "size": 186832896
+      },
+      "linux": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.4/AethraClient-linux-x64.tar.gz",
+        "sha256": "f446a65e9daff9b3d2af319646c5b6ca0637510bf6fed9019be0982afd496ef3",
+        "size": 181951151
+      }
+    },
+    {
       "version": "1.0.2.2",
       "date": "2026-12-20",
       "channels": {
