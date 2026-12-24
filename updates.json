@@ -1,6 +1,33 @@
 {
   "releases": [
     {
+      "version": "1.0.2.5",
+      "date": "2026-12-24",
+      "channels": {
+        "normal": "2027-01-03",
+        "seguro": "2027-01-10"
+      },
+      "page": "https://github.com/AethraClient/aethra-client/releases/tag/v1.0.2.5",
+      "notes": [
+        "Pets: Papagaio, Raposa, Gato, Dragãozinho, Slime e o dragão de 3 cabeças do Aethra",
+        "5 asas novas e as 8 antigas refeitas",
+        "Kills, kills finais e camas destruídas refeitas em 3D",
+        "Troca de Mundo, temas e cosméticos de Natal",
+        "Conta Aethra: nick com senha",
+        "Social (Beta), Galeria de prints, Modo Streamer, TV no jogo, danças e 9 shaders"
+      ],
+      "windows": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.5/AethraClientSetup.exe",
+        "sha256": "15e7593d5ff22f6815425a4381b6b06591c4dce9acfbc52253e5e6e50262277a",
+        "size": 235394048
+      },
+      "linux": {
+        "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.5/AethraClient-linux-x64.tar.gz",
+        "sha256": "0c336db0ce0f11053435e962d77b16eca303fedfa56f7bd43fc522711bbb1198",
+        "size": 186710016
+      }
+    },
+    {
       "version": "1.0.2.4",
       "date": "2026-12-20",
       "channels": {
