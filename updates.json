@@ -18,8 +18,8 @@
       ],
       "windows": {
         "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.5/AethraClientSetup.exe",
-        "sha256": "15e7593d5ff22f6815425a4381b6b06591c4dce9acfbc52253e5e6e50262277a",
-        "size": 235394048
+        "sha256": "b7ef6dd23d26c7d1cab69d14f6ce93d4d3857447ef55d92b14978df9331a80e8",
+        "size": 235399168
       },
       "linux": {
         "url": "https://github.com/AethraClient/aethra-client/releases/download/v1.0.2.5/AethraClient-linux-x64.tar.gz",
